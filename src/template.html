@@ -13,8 +13,16 @@
         <nav id="permanent"></nav>
         <h2>Projects</h2>
         <nav id="temporary"></nav>
-        <button>Add new project</button>
+        <button id="add-project">Add new project</button>
       </div>
+      <dialog id="project-dialog">
+          <form action="" method="dialog" id="project-form">
+              <label for="project-name">Project name</label>
+              <input type="text" id="project-name" name="name" required>
+              <button type="button" value="cancel">Cancel</button>
+              <button type="submit" value="confirm">Add</button>
+          </form>
+      </dialog>
       <div id="main-content">
         <div id="card-container"></div>
       </div>

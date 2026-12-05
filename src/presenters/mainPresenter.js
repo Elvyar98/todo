@@ -1,4 +1,4 @@
-export function MainPresenter(todoApp, view) {
+ export function MainPresenter(todoApp, view) {
   let currentKey = "all";
   function showView(key) {
     let todos;

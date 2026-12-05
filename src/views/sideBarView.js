@@ -2,6 +2,25 @@ export function SideBarView() {
   const permNavBar = document.getElementById("permanent");
   const tempNavBar = document.getElementById("temporary");
 
+  function bindAdd(handler) {
+    const button = document.getElementById("add-project")
+    const dialog = document.getElementById("project-dialog")
+    const form = document.getElementById("project-form")
+
+    button.addEventListener("click", (e) => {
+      dialog.showModal();
+    })
+
+    form.addEventListener("submit", (e) => {
+      const name = form.elements.name.value
+      const nameTrimed = name.trim()
+      if (!nameTrimed) return;
+
+      handler(nameTrimed);
+      form.reset()
+    })
+  }
+
   function bindDelete(handler) {
     tempNavBar.addEventListener("click", (e) => {
       const button = e.target.closest(".project-delete");
@@ -79,5 +98,5 @@ export function SideBarView() {
     }
   }
 
-  return { render, bindSelect, bindDelete };
+  return { render, bindSelect, bindDelete, bindAdd };
 }
