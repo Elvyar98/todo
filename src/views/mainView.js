@@ -10,6 +10,53 @@ export function MainView() {
     });
   }
 
+  function bindAdd(handler) {
+    const button = document.getElementById("add-todo");
+    const dialog = document.getElementById("todo-dialog");
+    const form = document.getElementById("todo-form");
+    const btn = document.getElementById("cancel-todo");
+
+    btn.addEventListener("click", (e) => {
+      form.reset();
+      dialog.close();
+    });
+
+    button.addEventListener("click", (e) => {
+      dialog.showModal();
+    });
+
+    form.addEventListener("submit", (e) => {
+      const title = form.elements.title.value;
+      const titleTrimed = title.trim();
+      if (!titleTrimed) {
+        e.preventDefault();
+        return;
+      }
+
+      const description = form.elements.description.value;
+
+      const date = form.elements.date.value;
+
+      const check = form.elements.important.checked;
+
+      const projectId = form.elements.project.value;
+      handler(titleTrimed, description, date, check, projectId);
+
+      form.reset();
+    });
+  }
+
+  function renderProjectOptions(projects) {
+    const select = document.getElementById("todo-project");
+    select.replaceChildren();
+
+    const noValue = document.createElement("option");
+    noValue.value = "";
+
+    for (const project of projects) {
+    }
+  }
+
   function render(todos) {
     todoContainer.replaceChildren();
     if (todos) {
@@ -39,5 +86,5 @@ export function MainView() {
     }
   }
 
-  return { render, bindDelete };
+  return { render, bindDelete, bindAdd };
 }

@@ -3,22 +3,31 @@ export function SideBarView() {
   const tempNavBar = document.getElementById("temporary");
 
   function bindAdd(handler) {
-    const button = document.getElementById("add-project")
-    const dialog = document.getElementById("project-dialog")
-    const form = document.getElementById("project-form")
+    const button = document.getElementById("add-project");
+    const dialog = document.getElementById("project-dialog");
+    const form = document.getElementById("project-form");
+    const btn = document.getElementById("cancel-project");
+
+    btn.addEventListener("click", (e) => {
+      form.reset();
+      dialog.close();
+    });
 
     button.addEventListener("click", (e) => {
       dialog.showModal();
-    })
+    });
 
     form.addEventListener("submit", (e) => {
-      const name = form.elements.name.value
-      const nameTrimed = name.trim()
-      if (!nameTrimed) return;
+      const name = form.elements.name.value;
+      const nameTrimed = name.trim();
+      if (!titleTrimed) {
+        e.preventDefault();
+        return;
+      }
 
       handler(nameTrimed);
-      form.reset()
-    })
+      form.reset();
+    });
   }
 
   function bindDelete(handler) {
@@ -80,6 +89,7 @@ export function SideBarView() {
       for (const project of projects) {
         const btn = document.createElement("button");
         btn.classList.add("project-button");
+        btn.setAttribute("data-key", project.id);
 
         const name = document.createElement("div");
 

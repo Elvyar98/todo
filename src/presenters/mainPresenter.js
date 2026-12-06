@@ -1,4 +1,6 @@
- export function MainPresenter(todoApp, view) {
+import { Todo } from "../models/todoModel.js";
+
+export function MainPresenter(todoApp, view) {
   let currentKey = "all";
   function showView(key) {
     let todos;
@@ -13,10 +15,19 @@
     view.render(todos);
   }
 
-  function handleDelete(todoID, projectID) {
+  function deleteHandler(todoID, projectID) {
     todoApp.deleteTodo(todoID, projectID);
     showView(currentKey);
   }
-  view.bindDelete(handleDelete);
-  return { showView, handleDelete };
+
+  function addHandler(title, description, date, check, projectId) {
+    const todo = new Todo(title, description, date);
+    todo.isImportant = check;
+    todoApp.addTodo(todo, projectId);
+    showView(currentKey);
+  }
+
+  view.bindDelete(deleteHandler);
+  view.bindAdd(addHandler);
+  return { showView, deleteHandler };
 }

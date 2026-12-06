@@ -19,12 +19,34 @@
           <form action="" method="dialog" id="project-form">
               <label for="project-name">Project name</label>
               <input type="text" id="project-name" name="name" required>
-              <button type="button" value="cancel">Cancel</button>
+              <button type="button" id="cancel-project" value="cancel">Cancel</button>
               <button type="submit" value="confirm">Add</button>
           </form>
       </dialog>
       <div id="main-content">
         <div id="card-container"></div>
+        <button id="add-todo">Add Todo</button>
+        <dialog id="todo-dialog">
+            <form action="" method="dialog" id="todo-form">
+                <label for="todo-title">Title
+                    <input type="text" required id="todo-title" name="title">
+                </label>
+                <label for="todo-description">Description
+                    <textarea name="description" id="todo-description"></textarea>
+                </label>
+                <label for="todo-date">Date
+                    <input type="date" required id="todo-date" name="date">
+                </label>
+                <label for="todo-important">Is important
+                    <input type="checkbox" id="todo-important" name="important">
+                </label>
+                <label for="todo-project">Project
+                    <select name="project" id="todo-project"></select>
+                </label>
+                <button type="button" id="cancel-todo">Cancel</button>
+                <button type="submit">Add</button>
+            </form>
+        </dialog>
       </div>
     </main>
   </body>

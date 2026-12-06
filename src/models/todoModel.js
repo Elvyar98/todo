@@ -4,7 +4,7 @@ class Todo {
     this.title = title;
     this.description = description;
     this.date = new Date(date);
-    this.project = null;
+    this.projectId = null;
     this.isImportant = false;
     this.isDone = false;
   }
