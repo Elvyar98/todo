@@ -28,6 +28,8 @@ export function MainPresenter(todoApp, view) {
   }
 
   view.bindDelete(deleteHandler);
-  view.bindAdd(addHandler);
+  view.bindAdd(addHandler, () =>
+    view.renderProjectOptions(todoApp.getProjects()),
+  );
   return { showView, deleteHandler };
 }

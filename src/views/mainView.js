@@ -10,7 +10,7 @@ export function MainView() {
     });
   }
 
-  function bindAdd(handler) {
+  function bindAdd(handler, onOpen) {
     const button = document.getElementById("add-todo");
     const dialog = document.getElementById("todo-dialog");
     const form = document.getElementById("todo-form");
@@ -22,6 +22,7 @@ export function MainView() {
     });
 
     button.addEventListener("click", (e) => {
+      onOpen();
       dialog.showModal();
     });
 
@@ -51,9 +52,16 @@ export function MainView() {
     select.replaceChildren();
 
     const noValue = document.createElement("option");
+    noValue.textContent = "No project";
     noValue.value = "";
 
+    select.appendChild(noValue);
+
     for (const project of projects) {
+      const opt = document.createElement("option");
+      opt.textContent = project.name;
+      opt.value = project.id;
+      select.append(opt);
     }
   }
 
@@ -86,5 +94,5 @@ export function MainView() {
     }
   }
 
-  return { render, bindDelete, bindAdd };
+  return { render, bindDelete, bindAdd, renderProjectOptions };
 }
