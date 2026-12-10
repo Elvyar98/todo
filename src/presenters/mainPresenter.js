@@ -1,6 +1,6 @@
 import { Todo } from "../models/todoModel.js";
 
-export function MainPresenter(todoApp, view) {
+export function MainPresenter(todoApp, view, onTodoSelect) {
   let currentKey = "all";
   function showView(key) {
     let todos;
@@ -31,5 +31,6 @@ export function MainPresenter(todoApp, view) {
   view.bindAdd(addHandler, () =>
     view.renderProjectOptions(todoApp.getProjects()),
   );
+  view.bindSelect(onTodoSelect);
   return { showView, deleteHandler };
 }

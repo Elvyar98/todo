@@ -71,6 +71,7 @@ export function MainView() {
       for (const todo of todos) {
         const todoCard = document.createElement("div");
         todoCard.classList.add("todo-card");
+        todoCard.setAttribute("data-key", todo.id);
 
         const name = document.createElement("h3");
 
@@ -94,5 +95,16 @@ export function MainView() {
     }
   }
 
-  return { render, bindDelete, bindAdd, renderProjectOptions };
+  function bindSelect(handler) {
+    todoContainer.addEventListener("click", (event) => {
+      const btn = event.target.closest(".todo-delete");
+      if (btn) return;
+      const todoCard = event.target.closest(".todo-card");
+      if (todoCard) {
+        handler(todoCard.dataset.key);
+      }
+    });
+  }
+
+  return { render, bindDelete, bindAdd, renderProjectOptions, bindSelect };
 }

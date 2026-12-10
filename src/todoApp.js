@@ -35,6 +35,10 @@ const todoApp = (() => {
     }
   }
 
+  function getTodo(id) {
+    return getAll().find((t) => t.id === id);
+  }
+
   function getProject(id) {
     return projects.find((project) => project.id === id);
   }
@@ -90,6 +94,7 @@ const todoApp = (() => {
     deleteProject,
     getAll,
     getOverdue,
+    getTodo,
   };
 })();
 
