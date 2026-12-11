@@ -10,7 +10,9 @@ import { DetailsPresenter } from "./presenters/detailsPresenter.js";
 todoApp.addProject("Home");
 todoApp.addProject("Work");
 
-const detailsPresenter = DetailsPresenter(todoApp, DetailsView());
+const detailsPresenter = DetailsPresenter(todoApp, DetailsView(), (id) =>
+  mainPresenter.editTodo(id),
+);
 const mainPresenter = MainPresenter(
   todoApp,
   MainView(),

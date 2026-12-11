@@ -1,5 +1,25 @@
 export function MainView() {
   const todoContainer = document.getElementById("card-container");
+  const dialog = document.getElementById("todo-dialog");
+  const form = document.getElementById("todo-form");
+  let editingId = null;
+
+  function openEdit(todo, projects) {
+    editingId = todo.id;
+    renderProjectOptions(projects);
+
+    form.elements.title.value = todo.title;
+    form.elements.description.value = todo.description;
+    form.elements.date.value = todo.date.toLocaleDateString("sv-SE");
+    form.elements.important.checked = todo.isImportant;
+
+    form.elements.project.value = todo.projectId;
+    if (form.elements.project.selectedIndex === -1) {
+      form.elements.project.value = "";
+    }
+
+    dialog.showModal();
+  }
 
   function bindDelete(handler) {
     todoContainer.addEventListener("click", (e) => {
@@ -10,23 +30,48 @@ export function MainView() {
     });
   }
 
+  function bindEdit(handler) {
+    form.addEventListener("submit", (e) => {
+      if (editingId === null) return;
+
+      const title = form.elements.title.value.trim();
+      if (!title) {
+        e.preventDefault();
+        return;
+      }
+
+      handler(
+        editingId,
+        title,
+        form.elements.description.value,
+        form.elements.date.value,
+        form.elements.important.checked,
+        form.elements.project.value,
+      );
+
+      form.reset();
+    });
+  }
+
   function bindAdd(handler, onOpen) {
     const button = document.getElementById("add-todo");
-    const dialog = document.getElementById("todo-dialog");
-    const form = document.getElementById("todo-form");
     const btn = document.getElementById("cancel-todo");
 
     btn.addEventListener("click", (e) => {
+      editingId = null;
       form.reset();
       dialog.close();
     });
 
     button.addEventListener("click", (e) => {
+      editingId = null;
+      form.reset();
       onOpen();
       dialog.showModal();
     });
 
     form.addEventListener("submit", (e) => {
+      if (editingId !== null) return;
       const title = form.elements.title.value;
       const titleTrimed = title.trim();
       if (!titleTrimed) {
@@ -42,7 +87,6 @@ export function MainView() {
 
       const projectId = form.elements.project.value;
       handler(titleTrimed, description, date, check, projectId);
-
       form.reset();
     });
   }
@@ -106,5 +150,13 @@ export function MainView() {
     });
   }
 
-  return { render, bindDelete, bindAdd, renderProjectOptions, bindSelect };
+  return {
+    render,
+    bindDelete,
+    bindAdd,
+    renderProjectOptions,
+    bindSelect,
+    openEdit,
+    bindEdit,
+  };
 }

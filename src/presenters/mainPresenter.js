@@ -27,10 +27,30 @@ export function MainPresenter(todoApp, view, onTodoSelect) {
     showView(currentKey);
   }
 
+  function editTodo(id) {
+    const todo = todoApp.getTodo(id);
+    view.openEdit(todo, todoApp.getProjects());
+  }
+
+  function editHandler(id, title, description, date, check, projectId) {
+    const todo = todoApp.getTodo(id);
+    todo.title = title;
+    todo.description = description;
+    todo.date = new Date(date);
+    todo.isImportant = check;
+
+    if (todo.projectId != projectId) {
+      todoApp.deleteTodo(todo.id, oldProject);
+      todoApp.addTodo(todo, projectId);
+    }
+    showView(currentKey);
+  }
+
   view.bindDelete(deleteHandler);
   view.bindAdd(addHandler, () =>
     view.renderProjectOptions(todoApp.getProjects()),
   );
   view.bindSelect(onTodoSelect);
-  return { showView, deleteHandler };
+  view.bindEdit(editHandler);
+  return { showView, deleteHandler, editTodo };
 }
